@@ -68,3 +68,29 @@ export const updateUser = (req,res)=>{
     }
 }
 
+export const deleteUser = (req,res)=>{
+    try{
+        const {id} = req.params;
+
+        const userIndex = users.findIndex((u)=>u.id === id);
+        if(userIndex === -1) return res.status(404).json({
+            success:false,
+            message:"User not found"
+        });
+
+        const deletedUser = users.splice(userIndex, 1);
+
+        res.status(200).json({
+            success:true,
+            message:"User deleted successfully",
+            data:deletedUser[0]
+        });
+    }
+    catch(error){
+        res.status(500).json({
+            success:false,
+            message:error.message
+        });
+    }
+}
+
